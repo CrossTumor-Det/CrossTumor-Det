@@ -1,0 +1,9 @@
+# Br35H data configuration.
+# Set `path` to the local root of the dataset (images/ and labels/ folders).
+path: /path/to/br35h
+train: images/train
+val: images/val
+test: images/val
+
+names:
+  0: tumor

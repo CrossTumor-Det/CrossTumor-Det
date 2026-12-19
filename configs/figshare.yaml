@@ -1,0 +1,9 @@
+# Figshare data configuration (polygons converted to tight boxes).
+# Set `path` to the local root of the dataset (images/ and labels/ folders).
+path: /path/to/figshare
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: tumor

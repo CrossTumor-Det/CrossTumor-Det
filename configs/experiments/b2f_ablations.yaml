@@ -1,0 +1,65 @@
+base_protocol: ../protocol_default.yaml
+directions: [B2F]
+seeds: [0, 1, 2, 3, 4]
+
+experiments:
+  dr_sdff_wo_fgc:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, dr_single_view: mixed, fgc_mode: none}
+  fgc_cls_only:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, fgc_mode: cls_only}
+  fgc_box_only:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, fgc_mode: box_only}
+  fgc_all_anchor:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, fgc_scope: all}
+  fgc_bg0:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 0, fgc_bg_weight: 0.0}
+  wo_dr_fgc_sdff:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: false, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, wo_dr_mode: hsv_jitter}
+  dr_wo_gin:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.0, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0}
+  dr_wo_bezier:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, dr_bezier_p: 0.0}
+  dr_wo_bias:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, dr_bias_p: 0.0}
+  dr_wo_gauss:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, dr_gaussian_noise: false}
+  dr_wo_poisson:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.3, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0, dr_poisson_noise: false}
+  lambda_0.1:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.1, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0}
+  lambda_0.5:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 0.5, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0}
+  lambda_1.0:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 1.0, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0}
+  lambda_2.0:
+    model: configs/crosstumor_det_sdff.yaml
+    gpu_group: default
+    overrides: {epochs: 150, nbs: 16, close_mosaic: 15, save_period: 10, multi_scale: true, dr_enabled: true, dr_mode: v2, dr_d4_p: 1.0, dr_contrast_min: 0.4, dr_contrast_max: 1.8, dr_gin_p: 0.3, fgc_variant: v2, fgc_weight: 2.0, fgc_strong_det_weight: 0.5, fgc_d4_equiv: true, fgc_bg_topk: 32, fgc_bg_weight: 1.0}
